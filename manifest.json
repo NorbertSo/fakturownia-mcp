@@ -1,0 +1,70 @@
+{
+  "manifest_version": "0.2",
+  "name": "fakturownia-mcp",
+  "display_name": "Fakturownia",
+  "version": "1.0.0",
+  "description": "Czytaj i twórz faktury w Fakturowni przez Claude — koszty, przychody, nowe faktury i koszty zagraniczne. Bez wysyłki do KSeF.",
+  "long_description": "Serwer MCP do polskiej Fakturowni. Pozwala Claude czytać faktury kosztowe i przychodowe, pobierać szczegóły pojedynczej faktury oraz tworzyć nowe faktury i koszty (np. zagraniczne faktury za AI czy serwery). Granica bezpieczeństwa: serwer NIE wysyła nic do KSeF — tworzenie faktury to tylko dokument w Fakturowni do Twojej akceptacji, a wysyłkę do KSeF robisz sam, ręcznie, po sprawdzeniu. Token API i domena podajesz przy instalacji i zostają na Twoim komputerze.",
+  "author": {
+    "name": "Norbert Sobala",
+    "url": "https://klevio.pl"
+  },
+  "homepage": "https://klevio.pl",
+  "documentation": "https://github.com/NorbertSo/fakturownia-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NorbertSo/fakturownia-mcp"
+  },
+  "icon": "icon.png",
+  "license": "MIT",
+  "keywords": ["fakturownia", "faktury", "invoicing", "ksiegowosc", "polska", "e-commerce", "ksef"],
+  "server": {
+    "type": "python",
+    "entry_point": "server/server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--python", "3.11",
+        "--with", "mcp>=1.2.0",
+        "--with", "python-dotenv",
+        "--with", "certifi",
+        "python",
+        "${__dirname}/server/server.py"
+      ],
+      "env": {
+        "FAKTUROWNIA_DOMAIN": "${user_config.domain}",
+        "FAKTUROWNIA_API_TOKEN": "${user_config.api_token}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "list_cost_invoices", "description": "Lista faktur kosztowych (wydatków), z opcjonalnym zakresem dat." },
+    { "name": "list_income_invoices", "description": "Lista faktur przychodowych (wystawionych przez Ciebie)." },
+    { "name": "get_invoice", "description": "Pełne szczegóły jednej faktury po jej ID." },
+    { "name": "create_invoice", "description": "Tworzy nową fakturę w Fakturowni (dokument do akceptacji, bez KSeF)." },
+    { "name": "create_cost_invoice", "description": "Tworzy koszt (faktura wydatkowa, income=0), np. zagraniczna faktura za AI lub serwer." }
+  ],
+  "tools_generated": false,
+  "user_config": {
+    "domain": {
+      "type": "string",
+      "title": "Domena Fakturowni",
+      "description": "Subdomena Twojego konta, np. 'klevio' z adresu klevio.fakturownia.pl (możesz też podać pełny adres).",
+      "required": true
+    },
+    "api_token": {
+      "type": "string",
+      "title": "Token API Fakturowni",
+      "description": "Fakturownia → Ustawienia → Ustawienia konta → Integracja → Kod autoryzacyjny API.",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "python": ">=3.10"
+    }
+  }
+}
