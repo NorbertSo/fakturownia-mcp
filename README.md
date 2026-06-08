@@ -4,7 +4,7 @@ Serwer MCP do polskiej **Fakturowni** dla Claude. Pozwala czytać faktury koszto
 
 **Granica bezpieczeństwa:** serwer **nie wysyła nic do KSeF**. Utworzenie faktury to tylko dokument w Fakturowni do Twojej akceptacji. Wysyłkę do KSeF robisz sam, ręcznie, po sprawdzeniu.
 
-Autor: [Norbert Sobala — klevio.pl](https://klevio.pl)
+> **Autor:** [Norbert Sobala — Klevio](https://klevio.pl) — wdrażam AI i automatyzację w e-commerce: agenci AI, integracje **Base (BaseLinker)**, dedykowane aplikacje dla sklepów.
 
 ## Narzędzia
 
